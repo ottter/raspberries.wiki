@@ -24,8 +24,8 @@ Since I will be using Ansible to help configure all of the servers, I chose to u
 Since a lot of this part is in guides everywhere I hope future me who forgets the basics knows where to look, so I'll just be giving a major overview of what has to be done.
 
 ```console
+James@Desktop:~$ apt update
 James@Desktop:~$ apt upgrade 
-James@Desktop:~$ apt update 
 James@Desktop:~$ python3 -m pip -V  # Check if pip is installed
 ```
 
