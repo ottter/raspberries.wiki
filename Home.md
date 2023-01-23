@@ -92,3 +92,5 @@ Note that the command should be ran as the `ansible` user on the designated cont
 ```console
 ansible@Desktop:~$ ansible-playbook -i inventory.yaml hello-world.yaml
 ```
+It should look something like this and then you're good to continue
+![Hello World](https://github.com/ottter/raspberries/blob/main/wiki/images/ansible_helloworld.png)
