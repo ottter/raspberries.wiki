@@ -20,3 +20,22 @@ There are plenty of guides on how to do this laying around so I will just link t
 Since I will be using Ansible to help configure all of the servers, I chose to use a Control Node to make it a bit easier. I will be using my personal Windows computer with WSL. Below has all the information one needs to learn about and set up their own WSL environment.
 
  - [What is the Windows Subsystem for Linux?](https://learn.microsoft.com/en-us/windows/wsl/about)
+
+Since a lot of this part is in guides everywhere I hope future me who forgets the basics knows where to look, so I'll just be giving a major overview of what has to be done.
+
+```console
+James@Desktop:~$ apt upgrade 
+James@Desktop:~$ apt update 
+James@Desktop:~$ python3 -m pip -V  # Check if pip is installed
+```
+
+If pip is not installed, then install it:
+```console
+James@Desktop:~$ curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+James@Desktop:~$ python3 get-pip.py --user
+```
+
+If PATH warnings are getting annoying (added PATH may vary):
+```console
+James@Desktop:~$ export PATH="$HOME/.local/bin:$PATH"
+```
