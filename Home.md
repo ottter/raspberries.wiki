@@ -1,5 +1,3 @@
-Welcome to the raspberries wiki!
-
 ## Prerequisites
 
 - Basic Linux Knowledge
@@ -40,7 +38,7 @@ If PATH warnings are getting annoying (added PATH may vary):
 James@Desktop:~$ export PATH="$HOME/.local/bin:$PATH"
 ```
 
-## (Pre)Configuring SSH for Ansible
+## Configuring SSH for Ansible
 Before doing anything with Ansible, I would like my SSH keys setup to make any connections between servers easier. 
 
 ```console
@@ -54,13 +52,13 @@ james@persephone:~$ sudo usermod -aG sudo ansible
 ```
 
 ```console
-James@Desktop:~$ sudo adduser -m --shell $(which bash) ansible
+James@Desktop:~$ sudo adduser --shell $(which bash) ansible
 James@Desktop:~$ sudo usermod -aG sudo ansible
 James@Desktop:~$ su ansible
-$ ssh-keygen # can just hit enter through the messages
-$ ssh-copy-id -i ~/.ssh/id_rsa.pub ansible@hades  # will have to use IP address if /etc/hosts isn't configured
+ansible@Desktop:~$ ssh-keygen # can just hit enter through the messages
+ansible@Desktop:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub ansible@hades  # will have to use IP address if /etc/hosts isn't configured
    # Follow the login prompt and make sure that you can SSH to the server
-$ ssh-copy-id -i ~/.ssh/id_rsa.pub ansible@persephone
-$ exit
+ansible@Desktop:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub ansible@persephone
+ansible@Desktop:~$ exit
 ```
 By this point it should be possible to SSH from the ansible user on WSL to the ansible users created on each Pi server without a password.
