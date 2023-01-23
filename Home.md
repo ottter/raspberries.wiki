@@ -3,6 +3,7 @@
 - Basic Linux Knowledge
 - 1 or more Raspberry Pis
 - Time
+- Static IP reservations each server being used (optional)
 
 ## Initial (Headless) Pi Setup
 
@@ -12,6 +13,16 @@ There are plenty of guides on how to do this laying around so I will just link t
 - [How to setup your Raspberry Pi, Headless!](https://www.hackster.io/435738/how-to-setup-your-raspberry-pi-headless-8a905f)
 - [How to Set Up a Headless Raspberry Pi, Without Ever Attaching a Monitor](https://www.tomshardware.com/reviews/raspberry-pi-headless-setup-how-to,6028.html)
 
+### Note about Static IP moving forward
+
+I just use my router settings to create static local IP reservations for each server so that I can use custom hostnames to make everything easier. My `/etc/hosts` file looks something like what is below. Yes, I could use Active Directory. No, I don't want to.
+```
+192.168.0.200   Desktop homebase underworld
+192.168.0.201   hades
+192.168.0.202   persephone kore cora
+192.168.0.203   nyx
+192.168.0.204   charon
+```
 
 ## WSL as a Control Node
 
