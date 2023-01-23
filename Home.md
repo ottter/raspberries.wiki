@@ -75,7 +75,7 @@ ansible@Desktop:~$ exit
 ```
 By this point it should be possible to SSH from the ansible user on WSL to the ansible users created on each Pi server without a password.
 
-## First Playbook
+## First Ansible Playbook
 
 Before trying to do anything complex, you want to make sure that everything is working properly. This can be cleaned up or removed after.
 
