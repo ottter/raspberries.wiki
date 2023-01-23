@@ -56,7 +56,8 @@ James@Desktop:~$ sudo adduser --shell $(which bash) ansible
 James@Desktop:~$ sudo usermod -aG sudo ansible
 James@Desktop:~$ su ansible
 ansible@Desktop:~$ ssh-keygen # can just hit enter through the messages
-ansible@Desktop:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub ansible@hades  # will have to use IP address if /etc/hosts isn't configured
+ansible@Desktop:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub ansible@hades  
+   # will have to use IP address if /etc/hosts isn't configured
    # Follow the login prompt and make sure that you can SSH to the server
 ansible@Desktop:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub ansible@persephone
 ansible@Desktop:~$ exit
