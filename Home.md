@@ -63,3 +63,32 @@ ansible@Desktop:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub ansible@persephone
 ansible@Desktop:~$ exit
 ```
 By this point it should be possible to SSH from the ansible user on WSL to the ansible users created on each Pi server without a password.
+
+## First Playbook
+
+Before trying to do anything complex, you want to make sure that everything is working properly. This can be cleaned up or removed after.
+
+~/inventory.yaml
+```yaml
+all:
+  hosts:
+    underworld:
+    hades:
+    persephone:
+```
+
+~/hello-world.yml
+```yaml
+- name: Hello World
+  hosts: all
+  connection: local
+
+  tasks:
+  - name: debug
+    debug:
+      msg: Hello, World!
+```
+Note that the command should be ran as the `ansible` user on the designated control node or else it will not work.
+```console
+ansible@Desktop:~$ ansible-playbook -i inventory.yaml hello-world.yaml
+```
