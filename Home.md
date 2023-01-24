@@ -50,29 +50,33 @@ James@Desktop:~$ export PATH="$HOME/.local/bin:$PATH"
 ```
 
 ## Configuring SSH for Ansible
-Before doing anything with Ansible, I would like my SSH keys setup to make any connections between servers easier. 
+Before doing anything with Ansible, I would like my SSH keys setup to make any connections between servers easier. Each server, including my WSL control node should have an `ansible` account that has sudo access.
 
 ```console
-james@hades:~$ sudo adduser -m --shell $(which bash) ansible
+james@hades:~$ sudo adduser ansible
 james@hades:~$ sudo usermod -aG sudo ansible
 ```
 
 ```console
-james@persephone:~$ sudo adduser -m --shell $(which bash) ansible
-james@persephone:~$ sudo usermod -aG sudo ansible
-```
-
-```console
-James@Desktop:~$ sudo adduser --shell $(which bash) ansible
+James@Desktop:~$ sudo adduser ansible
 James@Desktop:~$ sudo usermod -aG sudo ansible
 James@Desktop:~$ su ansible
-ansible@Desktop:~$ ssh-keygen # can just hit enter through the messages
-ansible@Desktop:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub ansible@hades  
-   # will have to use IP address if /etc/hosts isn't configured
-   # Follow the login prompt and make sure that you can SSH to the server
-ansible@Desktop:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub ansible@persephone
+ansible@Desktop:~$ ssh-keygen 
+   # can just hit enter through the messages
+ansible@Desktop:~$ ssh-copy-id ansible@hades  
+   # -i flag will have to be used if not using the default location ~/.ssh/id_rsa
+   # test by following the login prompt and connecting to the server
+ansible@Desktop:~$ ssh-copy-id ansible@persephone
 ansible@Desktop:~$ exit
 ```
+### Quick authentication on each server
+
+A good one-liner to use for something like this is to first have a `hosts.txt` file that has the IPs (or the aliases such as in `/etc/hosts` in my environment) separated by a new line, and then run the below command on the *control node*:
+
+```console
+ansible@Desktop:~$ ssh-keygen && for host in $(cat hosts.txt); do ssh-copy-id $host; done
+```
+
 By this point it should be possible to SSH from the ansible user on WSL to the ansible users created on each Pi server without a password.
 
 ## First Ansible Playbook
