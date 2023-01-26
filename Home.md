@@ -33,48 +33,40 @@ Since I will be using Ansible to help configure all of the servers, I chose to u
 Since a lot of this part is in guides everywhere I hope future me who forgets the basics knows where to look, so I'll just be giving a major overview of what has to be done.
 
 ```console
-James@Desktop:~$ apt update
-James@Desktop:~$ apt upgrade 
-James@Desktop:~$ python3 -m pip -V  # Check if pip is installed
+james@Desktop:~$ apt update
+james@Desktop:~$ apt upgrade 
+james@Desktop:~$ python3 -m pip -V  # Check if pip is installed
 ```
 
 If pip is not installed, then install it:
 ```console
-James@Desktop:~$ curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-James@Desktop:~$ python3 get-pip.py --user
+james@Desktop:~$ curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+james@Desktop:~$ python3 get-pip.py --user
 ```
 
 If PATH warnings are getting annoying (added PATH may vary):
 ```console
-James@Desktop:~$ export PATH="$HOME/.local/bin:$PATH"
+james@Desktop:~$ export PATH="$HOME/.local/bin:$PATH"
 ```
 
 ## Configuring SSH for Ansible
-Before doing anything with Ansible, I would like my SSH keys setup to make any connections between servers easier. Each server, including my WSL control node should have an `ansible` account that has sudo access.
+Before doing anything with Ansible, I would like my SSH keys setup to make any connections between servers easier and without having to enter a password each time.
 
 ```console
-james@hades:~$ sudo adduser ansible
-james@hades:~$ sudo usermod -aG sudo ansible
-```
-
-```console
-James@Desktop:~$ sudo adduser ansible
-James@Desktop:~$ sudo usermod -aG sudo ansible
-James@Desktop:~$ su ansible
-ansible@Desktop:~$ ssh-keygen 
-   # can just hit enter through the messages
-ansible@Desktop:~$ ssh-copy-id ansible@hades  
-   # -i flag will have to be used if not using the default location ~/.ssh/id_rsa
-   # test by following the login prompt and connecting to the server
-ansible@Desktop:~$ ssh-copy-id ansible@persephone
-ansible@Desktop:~$ exit
+james@Desktop:~$ ssh-keygen -t ed25519 -C "james"
+james@Desktop:~$ ssh-keygen -t ed25519 -C "ansible"
+   # the 'james' key is for myself and 'ansible' will only be used by ran playbooks
+   # change the default filename to something unique. I just did "ansible" for the ansible key
+james@Desktop:~$ ssh-copy-id -i ~/.ssh/ansible.pub hades
+   # then do this on each server in the cluster
 ```
 ### Quick authentication on each server
 
-A good one-liner to use for something like this is to first have a `hosts.txt` file that has the IPs (or the aliases such as in `/etc/hosts` in my environment) separated by a new line, and then run the below command on the *control node*:
+A good one-liner to use for something like this if going through more than a couple of servers. First, make a `hosts.txt` file that has the IPs (or the aliases such as in `/etc/hosts` in my environment) separated by a new line, and then run the below command on the *control node*:
 
 ```console
-ansible@Desktop:~$ ssh-keygen && for host in $(cat hosts.txt); do ssh-copy-id $host; done
+james@Desktop:~$ keyfile=~/.ssh/ansible
+james@Desktop:~$ ssh-keygen -t ed25519 -f $keyfile -C "ansible" && for host in $(cat hosts.txt); do ssh-copy-id -i $keyfile+.pub $host; done
 ```
 
 By this point it should be possible to SSH from the ansible user on WSL to the ansible users created on each Pi server without a password.
@@ -83,7 +75,14 @@ By this point it should be possible to SSH from the ansible user on WSL to the a
 
 Before trying to do anything complex, you want to make sure that everything is working properly. This can be cleaned up or removed after.
 
-~/inventory.yaml
+~/raspberries/ansible.cfg
+```
+[defaults]
+PRIVATE_KEY_FILE= ~/.ssh/ansible
+INVENTORY = ./inventory.yml
+```
+
+~/raspberries/inventory.yaml
 ```yaml
 all:
   hosts:
@@ -92,7 +91,7 @@ all:
     persephone:
 ```
 
-~/hello-world.yml
+~/raspberries/playbooks/hello-world.yml
 ```yaml
 - name: Hello World
   hosts: all
@@ -103,9 +102,13 @@ all:
     debug:
       msg: Hello, World!
 ```
-Note that the command should be ran as the `ansible` user on the designated control node or else it will not work.
+
+Because of the information in `ansible.cfg`:
+- Inventory does not have to be specified
+- The playbook will use the `ansible` SSH created before to reach the other servers
+
 ```console
-ansible@Desktop:~$ ansible-playbook -i inventory.yaml hello-world.yaml
+james@Desktop:~/raspberries$ ansible-playbook playbooks/hello-world.yaml
 ```
 It should look something like this and then you're good to continue
 ![Hello World](https://github.com/ottter/raspberries/blob/main/wiki/images/ansible_helloworld.png)
