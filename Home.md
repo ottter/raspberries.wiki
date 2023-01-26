@@ -34,19 +34,23 @@ Since a lot of this part is in guides everywhere I hope future me who forgets th
 
 ```console
 james@Desktop:~$ apt update
-james@Desktop:~$ apt upgrade 
-james@Desktop:~$ python3 -m pip -V  # Check if pip is installed
-```
+james@Desktop:~$ apt upgrade
+james@Desktop:~$ python3 -m pip -V  
+    # Check if pip is installed
 
-If pip is not installed, then install it:
+If pip is not installed, run these commands:
 ```console
 james@Desktop:~$ curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
 james@Desktop:~$ python3 get-pip.py --user
 ```
 
-If PATH warnings are getting annoying (added PATH may vary):
+If PATH warnings are getting annoying (PATH being added may vary):
 ```console
 james@Desktop:~$ export PATH="$HOME/.local/bin:$PATH"
+```
+
+```console
+james@Desktop:~$ sudo apt install ansible --yes
 ```
 
 ## Configuring SSH for Ansible
