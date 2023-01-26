@@ -7,3 +7,15 @@ Right now this is what I have planned, and this might change down the line so th
 - Install QoL and useful packages that don't come with basic OS install (I need `tree`, man)
 - Avoid DNS by using `/etc/hosts`
 - Automate the setup steps outlined pages ago (SSH keys, installing stuff, etc)
+
+
+## Running on both localhost and remote clients
+By default, Ansible assumes you're using SSH to connect to client machines. Running Ansible on the local machine doesn't like that so I have to change the connection type. Easy.
+`./inventory.yml`
+```yaml
+---
+all:
+  hosts:
+    localhost:
+      ansible_connection: local
+```
