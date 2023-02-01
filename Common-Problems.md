@@ -1,5 +1,5 @@
 #### **Play:** Setup Known Hosts With Port
-**Issue:** ssh-keyscan failing on localhost \
+**Issue:** ssh-keyscan failing and mentioning unhandled exception with 'pipe' \
 **Solution:** 
 ```console
 sudo echo "ServerAliveInterval 60" >> ~/.ssh/config
