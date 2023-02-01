@@ -12,7 +12,7 @@ sudo /etc/init.d/ssh restart
 **Issue:** Man-in-middle or DNS Spoofing warnings when connecting to SSH \
 **Solution:** 
 ```console
-ssh-keygen -f ~/.ssh/known_hosts -R "{{ REPLACE_WITH_ALIAS }}"
+ssh-keygen -f ~/.ssh/known_hosts -R "{{ REPLACE_WITH_SERVER_ALIAS }}"
 ```
 
 ---
